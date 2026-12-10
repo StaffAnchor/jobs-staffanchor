@@ -3,7 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, Square, RotateCcw } from "lucide-react";
 import { recordingToWav } from "@/lib/voice-wav";
-import { APPLY_VOICE_MAX_SECONDS, setPendingVoice } from "./applyVoice";
+import { posthog } from "@/lib/posthog";
+import { APPLY_VOICE_MAX_SECONDS, getPendingVoice, setPendingVoice } from "./applyVoice";
+
+const track = (event: string, props: Record<string, unknown> = {}) => {
+  try {
+    posthog.capture(event, props);
+  } catch {
+    /* tracking must never block the form */
+  }
+};
+
+const PROMPTS = ["Your current role and best result", "Why this role", "When you can join"];
 
 const toBase64 = (blob: Blob) =>
   new Promise<string>((resolve, reject) => {
@@ -25,6 +36,22 @@ export default function VoicePitch({ mandateId }: { mandateId: string }) {
   const stream = useRef<MediaStream | null>(null);
   const elapsed = useRef(0);
 
+  // Shown again after Back: bring the note already recorded for this role back, so nothing is lost.
+  useEffect(() => {
+    track("apply_voice_shown", { mandate_id: mandateId });
+    const p = getPendingVoice(mandateId);
+    if (!p) return;
+    try {
+      const bin = atob(p.audioBase64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      setUrl(URL.createObjectURL(new Blob([bytes], { type: p.mime })));
+      setState("done");
+    } catch {
+      /* leave it idle */
+    }
+  }, [mandateId]);
+
   useEffect(
     () => () => {
       if (timer.current) clearInterval(timer.current);
@@ -45,6 +72,7 @@ export default function VoicePitch({ mandateId }: { mandateId: string }) {
       mr.onstop = () => void finish(new Blob(chunks.current, { type: mr.mimeType || "audio/webm" }));
       rec.current = mr;
       mr.start();
+      track("apply_voice_started", { mandate_id: mandateId });
       elapsed.current = 0;
       setSecs(0);
       setState("recording");
@@ -54,6 +82,7 @@ export default function VoicePitch({ mandateId }: { mandateId: string }) {
         if (elapsed.current >= APPLY_VOICE_MAX_SECONDS) stop();
       }, 1000);
     } catch {
+      track("apply_voice_mic_blocked", { mandate_id: mandateId });
       setError("We could not use your microphone. You can skip this and apply without it.");
       setState("idle");
     }
@@ -81,6 +110,7 @@ export default function VoicePitch({ mandateId }: { mandateId: string }) {
         if (old) URL.revokeObjectURL(old);
         return URL.createObjectURL(wav);
       });
+      track("apply_voice_saved", { mandate_id: mandateId, seconds: elapsed.current });
       setState("done");
     } catch {
       setError("We could not save that recording. You can try again or skip it.");
@@ -96,12 +126,18 @@ export default function VoicePitch({ mandateId }: { mandateId: string }) {
 
   return (
     <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-3">
-      <p className="text-[13px] font-semibold text-slate-900">Why are you right for this role? Tell us in {APPLY_VOICE_MAX_SECONDS} seconds.</p>
-      <p className="mt-0.5 text-xs text-slate-600">Optional, but applications with a voice note get noticed. Speak in English or Hindi, whatever is easiest.</p>
+      <p className="text-[14px] font-semibold text-slate-900">Stand out: add a 30-second voice intro</p>
+      <p className="mt-0.5 text-[13px] text-slate-600">Optional. It goes straight to the recruiter with your application, so they hear you in your own words. English or Hindi, whichever is easier.</p>
+      <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[12px] text-slate-600">
+        <span className="font-medium">You could say:</span>
+        {PROMPTS.map((p) => (
+          <span key={p} className="rounded-full bg-white px-2 py-0.5 ring-1 ring-blue-100">{p}</span>
+        ))}
+      </p>
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
         {state === "idle" && (
           <button type="button" onClick={() => void start()} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-[13px] font-semibold text-white hover:bg-blue-700">
-            <Mic className="h-4 w-4" /> Record a voice note
+            <Mic className="h-4 w-4" /> Record my voice intro
           </button>
         )}
         {state === "recording" && (
@@ -110,7 +146,7 @@ export default function VoicePitch({ mandateId }: { mandateId: string }) {
               <Square className="h-3.5 w-3.5" /> Stop
             </button>
             <span className="inline-flex items-center gap-1.5 text-[13px] tabular-nums text-slate-700">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-red-600" /> {secs}s / {APPLY_VOICE_MAX_SECONDS}s
+              <span className="h-2 w-2 animate-pulse rounded-full bg-red-600" /> {secs}s · up to {APPLY_VOICE_MAX_SECONDS}s
             </span>
           </>
         )}

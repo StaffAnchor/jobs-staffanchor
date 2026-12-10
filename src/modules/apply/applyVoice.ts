@@ -19,3 +19,8 @@ export const voiceField = (mandateId?: string | null): { voiceNote?: PendingVoic
 export const clearPendingVoice = () => {
   pending = null;
 };
+/** The note already recorded for this role, if any, so a recorder that is shown again (after Back) still shows it. */
+export const getPendingVoice = (mandateId?: string | null): PendingVoice | null => {
+  if (!pending || !mandateId || pending.mandateId !== mandateId) return null;
+  return { audioBase64: pending.audioBase64, seconds: pending.seconds, mime: pending.mime };
+};

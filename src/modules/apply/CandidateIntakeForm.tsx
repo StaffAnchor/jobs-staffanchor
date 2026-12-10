@@ -875,6 +875,8 @@ export default function CandidateIntakeForm({
               )}
             </FormField>
 
+            {mandateId && APPLY_VOICE_ENABLED && (resumeFile || hasExistingResume) && !resumeParsing && <VoicePitch mandateId={mandateId} />}
+
             <div className="grid gap-4 sm:grid-cols-2">
               <FormField label="Full Name" required>
                 <Input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your full name" autoComplete="name" />
@@ -1277,7 +1279,6 @@ export default function CandidateIntakeForm({
           </p>
         )}
 
-        {isLast && mandateId && APPLY_VOICE_ENABLED && <VoicePitch mandateId={mandateId} />}
 
         <div className="sticky bottom-0 z-10 -mx-4 flex items-center gap-3 border-t border-slate-200 bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
           {pos > 0 && (
