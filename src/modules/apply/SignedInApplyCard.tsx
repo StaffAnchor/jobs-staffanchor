@@ -229,6 +229,9 @@ export default function SignedInApplyCard({
             .
           </p>
           <ApplicationTimeline stage={pipelineStage} rejected={pipelineStage === "rejected"} />
+          {applied && APPLY_VOICE_ENABLED && candidate.id && (
+            <div className="mt-5 text-left"><VoicePitch mandateId={mandateId} afterSubmit={{ candidateId: String(candidate.id) }} /></div>
+          )}
           {pipelineStage !== "rejected" && (
             <WhatsAppActivate name={candidate.full_name} source="apply_success_activate" className="mt-6" />
           )}

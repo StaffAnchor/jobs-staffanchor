@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, Square, RotateCcw } from "lucide-react";
 import { recordingToWav } from "@/lib/voice-wav";
 import { posthog } from "@/lib/posthog";
-import { APPLY_VOICE_MAX_SECONDS, getPendingVoice, setPendingVoice } from "./applyVoice";
+import { APPLY_VOICE_MAX_SECONDS, clearPendingVoice, getPendingVoice, setPendingVoice } from "./applyVoice";
 
 const track = (event: string, props: Record<string, unknown> = {}) => {
   try {
@@ -25,8 +25,10 @@ const toBase64 = (blob: Blob) =>
   });
 
 // "Tell us in 60 seconds why you are right for this role." Optional, but recommended: the hiring team hears it with the application.
-export default function VoicePitch({ mandateId }: { mandateId: string }) {
-  const [state, setState] = useState<"idle" | "recording" | "working" | "done">("idle");
+export default function VoicePitch({ mandateId, afterSubmit }: { mandateId: string; afterSubmit?: { candidateId: string } }) {
+  const [state, setState] = useState<"idle" | "recording" | "working" | "done" | "sending" | "sent">("idle");
+  // On the thank-you screen: a note that already went with the application means there is nothing more to ask.
+  const [alreadySent] = useState(() => !!afterSubmit && !!getPendingVoice(mandateId));
   const [secs, setSecs] = useState(0);
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -38,8 +40,8 @@ export default function VoicePitch({ mandateId }: { mandateId: string }) {
 
   // Shown again after Back: bring the note already recorded for this role back, so nothing is lost.
   useEffect(() => {
-    track("apply_voice_shown", { mandate_id: mandateId });
-    const p = getPendingVoice(mandateId);
+    track(afterSubmit ? "apply_voice_after_shown" : "apply_voice_shown", { mandate_id: mandateId });
+    const p = afterSubmit ? null : getPendingVoice(mandateId);
     if (!p) return;
     try {
       const bin = atob(p.audioBase64);
@@ -118,25 +120,54 @@ export default function VoicePitch({ mandateId }: { mandateId: string }) {
     }
   }
 
+  async function sendNow() {
+    const p = getPendingVoice(mandateId);
+    if (!p || !afterSubmit) return;
+    setState("sending");
+    setError(null);
+    try {
+      const res = await fetch("/api/application-voice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mandateId, candidateId: afterSubmit.candidateId, voiceNote: { audioBase64: p.audioBase64, seconds: p.seconds } }),
+      });
+      if (!res.ok) throw new Error("send failed");
+      track("apply_voice_after_sent", { mandate_id: mandateId, seconds: p.seconds });
+      clearPendingVoice();
+      setState("sent");
+    } catch {
+      setError("We could not send it. Please try again.");
+      setState("done");
+    }
+  }
+
   function redo() {
     setPendingVoice(null);
     setUrl(null);
     setState("idle");
   }
 
+  if (alreadySent) {
+    return (
+      <p className="rounded-xl bg-emerald-50 px-3 py-2 text-[13px] font-medium text-emerald-800">Your voice intro went to the recruiter with your application.</p>
+    );
+  }
+  if (state === "sent") {
+    return (
+      <p className="rounded-xl bg-emerald-50 px-3 py-2 text-[13px] font-medium text-emerald-800">Sent. The recruiter can now hear your voice intro. Thank you.</p>
+    );
+  }
+
   return (
-    <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-3">
-      <p className="text-[14px] font-semibold text-slate-900">Stand out: add a 30-second voice intro</p>
-      <p className="mt-0.5 text-[13px] text-slate-600">Optional. It goes straight to the recruiter with your application, so they hear you in your own words. English or Hindi, whichever is easier.</p>
-      <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[12px] text-slate-600">
-        <span className="font-medium">You could say:</span>
-        {PROMPTS.map((p) => (
-          <span key={p} className="rounded-full bg-white px-2 py-0.5 ring-1 ring-blue-100">{p}</span>
-        ))}
+    <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+      <p className="text-[15px] font-semibold text-slate-900">{afterSubmit ? "Application sent. Want to stand out? Add a 30-second voice intro." : "Stand out: add a 30-second voice intro"}</p>
+      <p className="mt-0.5 text-[13px] text-slate-600">Optional. It goes straight to the recruiter{afterSubmit ? "" : " with your application"}, so they hear you in your own words. English or Hindi, whichever is easier.</p>
+      <p className="mt-2 rounded-lg bg-white px-3 py-2 text-[13px] italic text-slate-600 ring-1 ring-blue-100">
+        For example: &ldquo;I&apos;m Priya, six years in B2B software sales. Last year I closed 1.2 crore against a 90 lakh target. I can join in 30 days.&rdquo;
       </p>
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
         {state === "idle" && (
-          <button type="button" onClick={() => void start()} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-[13px] font-semibold text-white hover:bg-blue-700">
+          <button type="button" onClick={() => void start()} className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-blue-700">
             <Mic className="h-4 w-4" /> Record my voice intro
           </button>
         )}
@@ -151,9 +182,13 @@ export default function VoicePitch({ mandateId }: { mandateId: string }) {
           </>
         )}
         {state === "working" && <span className="text-[13px] text-slate-500">Getting it ready…</span>}
+        {state === "sending" && <span className="text-[13px] text-slate-500">Sending…</span>}
         {state === "done" && url && (
           <>
             <audio controls src={url} className="h-9 max-w-full" />
+            {afterSubmit && (
+              <button type="button" onClick={() => void sendNow()} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-[13px] font-semibold text-white hover:bg-blue-700">Send to the recruiter</button>
+            )}
             <button type="button" onClick={redo} className="inline-flex items-center gap-1 text-[13px] font-medium text-blue-700 hover:underline">
               <RotateCcw className="h-3.5 w-3.5" /> Record again
             </button>

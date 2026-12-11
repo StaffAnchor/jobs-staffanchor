@@ -704,7 +704,8 @@ export default function CandidateIntakeForm({
         </div>
         {mandateId && submittedId && (
           <div className="mt-5">
-            <PaidCallCard candidateId={submittedId} mandateId={mandateId} />
+            {APPLY_VOICE_ENABLED && <VoicePitch mandateId={mandateId} afterSubmit={{ candidateId: submittedId }} />}
+            <div className="mt-4"><PaidCallCard candidateId={submittedId} mandateId={mandateId} /></div>
             <EdgePromo variant="after-apply" page="after-apply" roleTitle={mandateTitle} className="mt-4" />
           </div>
         )}
