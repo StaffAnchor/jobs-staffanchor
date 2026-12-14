@@ -1,4 +1,5 @@
 "use client";
+import { storeResume } from "@/lib/store-resume";
 
 import { indianMobileFromInput } from "@/lib/phone";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -1955,15 +1956,15 @@ export default function ApplyForm({
           .replace(/[^\w.\-]+/g, "_")
           .replace(/_+/g, "_");
         const path = `${crypto.randomUUID()}-${safeName}`;
-        const { error: uploadError } = await supabase.storage.from("resumes").upload(path, resumeFile, {
+        const { path: storedPath, error: uploadError } = await storeResume(supabase, path, resumeFile, {
           contentType: resumeFile.type || undefined,
         });
         if (uploadError) throw new Error(`Resume upload failed: ${uploadError.message}`);
         // Store the exact object path within the 'resumes' bucket (no bucket-name
         // prefix) so it matches storage.objects.name and can be resolved later
         // via supabase.storage.from('resumes').createSignedUrl(resumeFileUrl, ...).
-        resumeFileUrl = path;
-        uploadedResumeRef.current = { file: resumeFile, path };
+        resumeFileUrl = storedPath;
+        uploadedResumeRef.current = { file: resumeFile, path: storedPath };
       }
 
       // Unified Candidate Intake restructure: Stage 2 (Profile-Type-Specific)

@@ -1,4 +1,5 @@
 "use client";
+import { storeResume } from "@/lib/store-resume";
 
 import { indianMobileFromInput } from "@/lib/phone";
 import { useEffect, useMemo, useState } from "react";
@@ -338,11 +339,11 @@ export default function ProfileEditor({
       let resumeFileUrl = profile.resume_file_url;
       if (resumeFile) {
         const path = `${crypto.randomUUID()}-${resumeFile.name}`;
-        const { error: uploadError } = await supabase.storage.from("resumes").upload(path, resumeFile, {
+        const { path: storedPath, error: uploadError } = await storeResume(supabase, path, resumeFile, {
           contentType: resumeFile.type || undefined,
         });
         if (uploadError) throw new Error(`Resume upload failed: ${uploadError.message}`);
-        resumeFileUrl = path;
+        resumeFileUrl = storedPath;
       }
 
       const resolvedCity = cityChoice === "Other" ? customCity.trim() : cityChoice;

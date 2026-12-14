@@ -1,4 +1,5 @@
 "use client";
+import { storeResume } from "@/lib/store-resume";
 
 import { indianMobileFromInput } from "@/lib/phone";
 import WhatsAppActivate from "@/components/WhatsAppActivate";
@@ -521,11 +522,11 @@ export default function CandidateIntakeForm({
       if (resumeFile) {
         const safeName = resumeFile.name.normalize("NFKD").replace(/[^\w.\-]+/g, "_").replace(/_+/g, "_");
         const path = `${crypto.randomUUID()}-${safeName}`;
-        const { error: uploadError } = await supabase.storage.from("resumes").upload(path, resumeFile, {
+        const { path: storedPath, error: uploadError } = await storeResume(supabase, path, resumeFile, {
           contentType: resumeFile.type || undefined,
         });
         if (uploadError) throw new Error(`Resume upload failed: ${uploadError.message}`);
-        resumePath = path;
+        resumePath = storedPath;
       }
 
       const extraction = extractionRef.current;
