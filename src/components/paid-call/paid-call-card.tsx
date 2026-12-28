@@ -51,7 +51,7 @@ export default function PaidCallCard({ candidateId, mandateId }: { candidateId: 
         <div className="min-w-0 flex-1">
           <p className="text-base font-extrabold leading-tight">{COPY.cardTitle}</p>
           <p className="mt-1 text-[13.5px] leading-5 text-teal-50">
-            Get a profile discussion with a recruiter within 3 working days, whether or not this role is a match. It also helps with future roles.
+            Get on a call with our AI Recruiter within 3 working days, whether or not this role is a match. It also helps with future roles.
           </p>
           <button
             type="button"

@@ -144,7 +144,7 @@ export default function MyPipeline({ candidateId }: { candidateId: string }) {
                     <p className="truncate text-[15px] font-semibold text-slate-900">{r.role_title}</p>
                     {r.call_paid_at && (
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-bold text-white">
-                        <Zap className="h-2.5 w-2.5" /> Recruiter call booked
+                        <Zap className="h-2.5 w-2.5" /> AI Recruiter call booked
                       </span>
                     )}
                   </div>
@@ -233,7 +233,7 @@ export default function MyPipeline({ candidateId }: { candidateId: string }) {
                     className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 px-2.5 py-1 text-[11px] font-semibold text-teal-700 hover:bg-teal-50 disabled:opacity-50"
                   >
                     <Zap className="h-3 w-3" />
-                    {payingId === r.link_id ? "Opening payment…" : `Book a Recruiter call · ₹${PAID_CALL_RUPEES}`}
+                    {payingId === r.link_id ? "Opening payment…" : `Get on a call with our AI Recruiter · ₹${PAID_CALL_RUPEES}`}
                   </button>
                 )}
               </div>

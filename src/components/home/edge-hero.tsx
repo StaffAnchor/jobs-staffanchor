@@ -77,8 +77,8 @@ export default async function EdgeHero() {
                 <PhoneCall className="h-5 w-5" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[14px] font-bold leading-tight text-slate-900">Get a call from a recruiter</span>
-                <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-600">Apply to any role and a recruiter phones you within {PAID_CALL_WORKING_DAYS} working days, match or not</span>
+                <span className="block text-[14px] font-bold leading-tight text-slate-900">Get on a call with our AI Recruiter</span>
+                <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-600">Apply to any role and our AI Recruiter phones you within {PAID_CALL_WORKING_DAYS} working days, match or not</span>
               </span>
               <span className="shrink-0 text-right text-[13.5px] font-extrabold text-slate-900">₹{PAID_CALL_RUPEES}</span>
             </TrackedLink>

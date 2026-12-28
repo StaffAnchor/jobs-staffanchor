@@ -9,7 +9,7 @@ const ALL = [
   { slug: "mock-interview", what: "mock-interview", icon: Mic, title: "Interview Preparation + Job Strategy", line: "60 or 90 mins with Gagan Sharma: a real interview loop, the honest debrief and a plan for your next role.", price: MOCK_INTERVIEW_FROM, href: "/edge/book/mock-interview" },
   { slug: "job-search-strategy", what: "strategy", icon: Compass, title: "Interview Prep + Job Strategy + Resume Rebuild", line: "The session plus your resume written for you. 20% off the two.", price: `from ${inr(COMBO_FROM_RUPEES)}`, href: "/edge/book/job-search-strategy" },
   { slug: "resume-writing", what: "resume", icon: FileText, title: "Resume Writing", line: "Written for you by experience level, ATS-friendly, in Word and PDF.", price: `from ${inr(RESUME_FROM_RUPEES)}`, href: "/resume-writing" },
-  { slug: "recruiter-call", what: "recruiter-call", icon: PhoneCall, title: "Apply + Recruiter call", line: `Apply to any role and a recruiter phones you within ${PAID_CALL_WORKING_DAYS} working days.`, price: inr(PAID_CALL_RUPEES), href: "/jobs" },
+  { slug: "recruiter-call", what: "recruiter-call", icon: PhoneCall, title: "Apply + AI Recruiter call", line: `Apply to any role and our AI Recruiter phones you within ${PAID_CALL_WORKING_DAYS} working days.`, price: inr(PAID_CALL_RUPEES), href: "/jobs" },
 ];
 
 export default function OtherServices({ current, className = "" }: { current: string; className?: string }) {

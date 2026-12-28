@@ -471,7 +471,7 @@ export default function JobDetail({ mandateId }: { mandateId: string }) {
               onClick={() => { logPaidCallClick(mandateId, "detail"); setPaidOpen(true); }}
               className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-500"
             >
-              Book a Recruiter call · ₹{PAID_CALL_RUPEES}
+              Get on a call with our AI Recruiter · ₹{PAID_CALL_RUPEES}
             </button>
           </div>
         )}

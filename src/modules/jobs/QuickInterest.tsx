@@ -103,14 +103,14 @@ export default function QuickInterest({
     "h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[15px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={paid ? "Apply and get a recruiter call" : "Apply free"}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={paid ? "Apply and get on a call with our AI Recruiter" : "Apply free"}>
       <button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" />
       <div className="jobs-rise relative w-full max-w-md overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
         <div className="bg-gradient-to-br from-[#0A1630] to-[#14306b] px-6 pb-5 pt-6 text-white">
           <button onClick={onClose} aria-label="Close" className="absolute right-4 top-4 rounded-full p-1.5 text-blue-100 hover:bg-white/10">
             <X className="h-5 w-5" />
           </button>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-200">{paid ? `Recruiter call · ₹${PAID_CALL_RUPEES} · pay, then complete your profile` : "Apply free · 30 seconds"}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-200">{paid ? `AI Recruiter call · ₹${PAID_CALL_RUPEES} · pay, then complete your profile` : "Apply free · 30 seconds"}</p>
           <h2 className="mt-1.5 pr-8 text-xl font-extrabold leading-tight">{roleTitle}</h2>
           {client && <p className="mt-0.5 text-sm text-blue-100/90">{client}</p>}
         </div>
@@ -121,7 +121,7 @@ export default function QuickInterest({
             <p className="text-lg font-extrabold text-slate-900">{paidDone ? "Booked. One more step." : "Details saved."}</p>
             <p className="text-sm leading-6 text-slate-600">
               {paidDone
-                ? `${COPY.donePaid} Add your CV and details now so the recruiter is ready for the call.`
+                ? `${COPY.donePaid} Add your CV and details now so our AI Recruiter has them for the call.`
                 : pipeline
                   ? "This is a pipeline role: we are building a shortlist for companies hiring in this space. A StaffAnchor recruiter will contact you when a matching role opens. Adding a few more details now puts you ahead in that shortlist."
                   : paid

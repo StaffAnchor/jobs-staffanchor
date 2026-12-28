@@ -94,7 +94,7 @@ function RegisterForm() {
           {mandateParam && (
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-3">
               <p className="text-sm text-teal-900">
-                <span className="font-bold">Your recruiter call is booked.</span> Add your CV and details for {roleTitle ? <span className="font-semibold">{roleTitle}</span> : "this role"} so the recruiter is ready.
+                <span className="font-bold">Your AI Recruiter call is booked.</span> Add your CV and details for {roleTitle ? <span className="font-semibold">{roleTitle}</span> : "this role"} so our AI Recruiter has your details.
               </p>
               <Link href={`/jobs/${mandateParam}`} target="_blank" className="text-sm font-semibold text-teal-700 underline">
                 View role details

@@ -88,7 +88,7 @@ const GUIDE = [
   { when: "I have an interview coming up", then: "Interview Preparation + Job Strategy", href: "#mock-interview" },
   { when: "I just want a great resume, written for me", then: "Resume Writing", href: "#resume-writing" },
   { when: "I'm not getting shortlisted or called", then: "Interview Prep + Job Strategy + Resume Rebuild", href: "#job-search-strategy" },
-  { when: "I want a recruiter to look at my profile and call me", then: "Receive a call from a recruiter", href: "#recruiter-call" },
+  { when: "I want someone to understand my profile on a call", then: "Get on a call with our AI Recruiter", href: "#recruiter-call" },
 ];
 
 const LOOP = [
@@ -296,8 +296,8 @@ export default async function EdgePage({ searchParams }: { searchParams: Promise
               <div className="flex items-start gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600"><PhoneCall className="h-6 w-6" /></span>
                 <div>
-                  <h3 className={`${DISPLAY} text-[22px] font-semibold leading-snug tracking-tight`}>Receive a call from a recruiter</h3>
-                  <p className="mt-1.5 max-w-2xl text-[14.5px] leading-relaxed text-slate-600">Apply to any open role and add the recruiter call. A StaffAnchor recruiter phones you within {PAID_CALL_WORKING_DAYS} working days for a one-to-one profile discussion, whether or not that role is a match. No call in time, full refund.</p>
+                  <h3 className={`${DISPLAY} text-[22px] font-semibold leading-snug tracking-tight`}>Get on a call with our AI Recruiter</h3>
+                  <p className="mt-1.5 max-w-2xl text-[14.5px] leading-relaxed text-slate-600">Apply to any open role and add the AI Recruiter call. Our AI Recruiter phones you within {PAID_CALL_WORKING_DAYS} working days for a one-to-one profile conversation, whether or not that role is a match. No call in time, full refund.</p>
                 </div>
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-4 md:flex-col md:items-end md:gap-2">

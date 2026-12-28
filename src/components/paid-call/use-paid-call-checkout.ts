@@ -48,7 +48,7 @@ export function usePaidCallCheckout() {
             amount: order.amount,
             currency: order.currency,
             name: "StaffAnchor",
-            description: `Recruiter call · ₹${PAID_CALL_RUPEES}`,
+            description: `AI Recruiter call · ₹${PAID_CALL_RUPEES}`,
             order_id: order.orderId,
             prefill: { name: order.candidateName ?? "", email: order.candidateEmail ?? "" },
             theme: { color: "#0f766e" },

@@ -1,4 +1,4 @@
-// The two ways to apply: free (we call only if the profile matches) or ₹199 (a recruiter calls within 3 working days
+// The two ways to apply: free (we call only if the profile matches) or ₹199 (our AI Recruiter calls within 3 working days
 // whether or not the role is a match, refunded if we miss that). One place for the price, the deadline and the wording.
 export const PAID_CALL_RUPEES = 199;
 export const PAID_CALL_PAISE = PAID_CALL_RUPEES * 100;
@@ -11,26 +11,26 @@ export const PROFILE_CALL_MANDATE_ID = "00000000-0000-4000-8000-00000000ca11";
 export const COPY = {
   freeTitle: "Apply free",
   freeLine: "We'll call you if your profile matches this role.",
-  paidTitle: `Apply + Recruiter call · ₹${PAID_CALL_RUPEES}`,
-  paidCardTitle: "Apply + Recruiter call",
+  paidTitle: `Apply + AI Recruiter call · ₹${PAID_CALL_RUPEES}`,
+  paidCardTitle: "Apply + AI Recruiter call",
   paidPrice: `₹${PAID_CALL_RUPEES}`,
-  paidLine: `A recruiter calls you within ${PAID_CALL_WORKING_DAYS} working days, match or not.`,
+  paidLine: `Our AI Recruiter calls you within ${PAID_CALL_WORKING_DAYS} working days, match or not.`,
   refundLine: `No call within ${PAID_CALL_WORKING_DAYS} working days? Full refund. A profile discussion, not a job guarantee.`,
   whyLabel: `Why ₹${PAID_CALL_RUPEES}?`,
-  whyLine: `₹${PAID_CALL_RUPEES} (GST included) pays for a recruiter's time on a one-to-one profile call, and keeps these calls for people who are serious about this role or future ones.`,
+  whyLine: `₹${PAID_CALL_RUPEES} (GST included) pays for a one-to-one profile call with our AI Recruiter, and keeps these calls for people who are serious about this role or future ones.`,
   // The two compact buttons (sticky bar, list cards): a bold name and a small line saying what you get.
   listFree: "Apply free",
   listFreeSub: "We call if you match",
-  listPaid: "Apply + Recruiter call",
+  listPaid: "Apply + AI Recruiter call",
   listPaidSub: `₹${PAID_CALL_RUPEES} · call in ${PAID_CALL_WORKING_DAYS} working days`,
   listLine: "Free: we call if you match · Paid: a guaranteed call",
   doneFree: "Application received. If your profile matches, a recruiter will call you. If it doesn't, we'll keep your profile for future roles.",
-  donePaid: `Payment received. A recruiter will call you within ${PAID_CALL_WORKING_DAYS} working days to discuss your profile, whether or not it matches this role.`,
-  profileTitle: "Want a recruiter to call you about future roles?",
-  profileLine: `Not applying to a role yet? A StaffAnchor recruiter phones you within ${PAID_CALL_WORKING_DAYS} working days to understand what you want next and to match you to roles as they open.`,
-  profileDone: `Booked. A recruiter will call you within ${PAID_CALL_WORKING_DAYS} working days to talk about your profile and the roles that could suit you next.`,
+  donePaid: `Payment received. Our AI Recruiter will call you within ${PAID_CALL_WORKING_DAYS} working days to understand your profile, whether or not it matches this role.`,
+  profileTitle: "Want a call with our AI Recruiter about future roles?",
+  profileLine: `Not applying to a role yet? Our AI Recruiter phones you within ${PAID_CALL_WORKING_DAYS} working days to understand what you want next, so StaffAnchor can match you to roles as they open.`,
+  profileDone: `Booked. Our AI Recruiter will call you within ${PAID_CALL_WORKING_DAYS} working days to understand your profile and the roles that could suit you next.`,
   cardTitle: "Want a guaranteed call?",
-  cardButton: "Book a Recruiter call",
+  cardButton: "Get on a call with our AI Recruiter",
 };
 
 // The end of the Nth working day (Mon to Fri) after `from`, in Indian time.
