@@ -34,7 +34,9 @@ export async function POST(req: NextRequest) {
   if (!staff || staff.length === 0) {
     ({ data: staff } = await ctx.admin.from("profiles").select("email").eq("role", "admin"));
   }
-  const to = Array.from(new Set((staff ?? []).map((s) => s.email).filter((e): e is string => !!e)));
+  // The owner always gets a copy, so a client's interview or offer request never depends on who is assigned to the role.
+  const owner = process.env.CLIENT_DECISION_EMAIL_TO || "gagan@staffanchor.com";
+  const to = Array.from(new Set([...(staff ?? []).map((s) => s.email).filter((e): e is string => !!e), owner]));
   if (to.length === 0) return NextResponse.json({ ok: true, sent: 0 });
 
   const gmailUser = process.env.GMAIL_USER;

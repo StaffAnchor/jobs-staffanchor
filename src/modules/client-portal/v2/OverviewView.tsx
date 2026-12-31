@@ -5,6 +5,7 @@ import { ArrowRight, CalendarClock, Plus, UserPlus } from "lucide-react";
 import type { ClientOverview, OverviewMandate } from "./types";
 import { LABEL, formatSlot, lakhLabel } from "./ui";
 import { TeamHelpLink } from "./HelpLinks";
+import InviteNudge from "./InviteNudge";
 
 const STATUS: Record<string, string> = { open: "Open", on_hold: "On hold", closed: "Closed", filled: "Filled" };
 
@@ -108,6 +109,8 @@ export default function OverviewView({
           )}
         </div>
       </div>
+
+      {teamHref && <InviteNudge teamHref={teamHref} />}
 
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
