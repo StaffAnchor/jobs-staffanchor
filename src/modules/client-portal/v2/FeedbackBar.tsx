@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarClock, Check, ThumbsDown, ThumbsUp, Undo2, Video } from "lucide-react";
+import { BadgeCheck, CalendarClock, Check, ThumbsDown, ThumbsUp, Undo2, Video } from "lucide-react";
 import { toast } from "sonner";
 import type { BoardCandidate, FeedbackValue } from "./types";
 import { formatSlot } from "./ui";
 import PassReasonDialog from "./PassReasonDialog";
+import { statusOf } from "./status";
 
 export default function FeedbackBar({
   candidate,
@@ -23,6 +24,10 @@ export default function FeedbackBar({
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const current = candidate.client_feedback;
+  // Once an interview is on, the next decision is an offer or a no, not Shortlist / Interview / Pass.
+  const interviewing = statusOf(candidate) === "interviewing";
+  const [offering, setOffering] = useState(false);
+  const firstName = candidate.full_name.trim().split(/\s+/)[0] || "this candidate";
 
   const [passing, setPassing] = useState(false);
   const [passReason, setPassReason] = useState("");
@@ -32,6 +37,7 @@ export default function FeedbackBar({
     try {
       await onFeedback(candidate.link_id, value, at, extra);
       setScheduling(false);
+      setOffering(false);
       setPassing(false);
       setPassReason("");
     } catch (e) {
@@ -50,8 +56,56 @@ export default function FeedbackBar({
   const confirmed = formatSlot(candidate.confirmed_interview_at);
   const requested = formatSlot(candidate.requested_interview_at);
 
+  const interviewRow = candidate.client_offer_intent_at ? (
+    <p className="inline-flex items-start gap-2 rounded-lg border border-violet-200 bg-violet-50 px-3 py-2 text-[13px] font-medium text-violet-800">
+      <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0" /> Offer requested. StaffAnchor will confirm it with {firstName} and update you here.
+    </p>
+  ) : (
+    <div>
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" disabled={busy} onClick={() => setOffering(true)} className={`${base} ${size} bg-violet-600 text-white hover:bg-violet-500`}>
+          <BadgeCheck className="h-3.5 w-3.5" /> Make an offer
+        </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            setPassReason("");
+            setPassing(true);
+          }}
+          className={`${base} ${size} ${offRose}`}
+        >
+          <ThumbsDown className="h-3.5 w-3.5" /> Not selecting
+        </button>
+        <button
+          type="button"
+          onClick={() => (compact && onOpenProfile ? onOpenProfile() : setScheduling((v) => !v))}
+          className="text-[12px] text-slate-500 underline decoration-dotted underline-offset-2 hover:text-slate-800"
+        >
+          Change interview time
+        </button>
+      </div>
+      {offering && (
+        <div className="mt-3 rounded-xl border border-violet-200 bg-violet-50/60 p-3">
+          <p className="text-[13px] text-slate-700">
+            Tell StaffAnchor you want to make an offer to <span className="font-semibold">{firstName}</span>? We will confirm it with them and keep you updated here.
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <button type="button" disabled={busy} onClick={() => send("offer_intent")} className="rounded-lg bg-violet-600 px-3.5 py-2 text-[13px] font-medium text-white hover:bg-violet-500 disabled:opacity-60">
+              {busy ? "Sending…" : "Yes, make an offer"}
+            </button>
+            <button type="button" disabled={busy} onClick={() => setOffering(false)} className="rounded-lg border border-[#e3ddd1] bg-white px-3.5 py-2 text-[13px] font-medium text-slate-600 hover:bg-slate-50">
+              Not yet
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div>
+      {interviewing ? interviewRow : (
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -81,8 +135,9 @@ export default function FeedbackBar({
           <ThumbsDown className="h-3.5 w-3.5" /> Pass
         </button>
       </div>
+      )}
 
-      {current !== "not_interested" && (
+      {!interviewing && current !== "not_interested" && (
         <button
           type="button"
           onClick={() => {

@@ -118,6 +118,8 @@ export type BoardCandidate = {
   client_note?: string | null;
   requested_interview_at: string | null;
   confirmed_interview_at: string | null;
+  // Set when the client asked StaffAnchor to make an offer; cleared once StaffAnchor has confirmed or declined it.
+  client_offer_intent_at?: string | null;
   selling: {
     quota?: string;
     team_quota?: string;
@@ -151,4 +153,5 @@ export type BoardCandidate = {
 
 export type RoleBoard = { role: Role; candidates: BoardCandidate[] };
 
-export type FeedbackValue = "interested" | "interview_requested" | "not_interested";
+// "offer_intent" is not a candidate status: it tells StaffAnchor the client wants to make an offer. StaffAnchor confirms it.
+export type FeedbackValue = "interested" | "interview_requested" | "not_interested" | "offer_intent";

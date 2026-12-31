@@ -76,6 +76,8 @@ export default function RoleBoardView({
       list.map((c) =>
         c.link_id !== linkId
           ? c
+          : value === "offer_intent"
+          ? { ...c, client_offer_intent_at: new Date().toISOString() }
           : {
               ...c,
               client_feedback: value,
@@ -88,7 +90,7 @@ export default function RoleBoardView({
     );
     try {
       await onFeedback(linkId, value, at, extra);
-      toast.success(value === "interview_requested" ? "Interview request sent to your recruiter." : value === "interested" ? "Shortlisted." : "Passed on CV. You can reconsider later.");
+      toast.success(value === "offer_intent" ? "Sent to StaffAnchor. We will confirm the offer with the candidate and keep you posted." : value === "interview_requested" ? "Interview request sent to your recruiter." : value === "interested" ? "Shortlisted." : "Passed on CV. You can reconsider later.");
     } catch (e) {
       setCands(prev);
       throw e;

@@ -18,7 +18,8 @@ export function statusOf(c: BoardCandidate): Status {
     if (c.client_feedback === "not_interested" || !!c.client_pass_reason || c.stage_source === "client_relayed") return "passed_cv";
     return "withdrawn";
   }
-  if (c.client_feedback === "not_interested") return "passed_cv";
+  // A no from someone already being interviewed is "not selected", not a pass on the CV.
+  if (c.client_feedback === "not_interested") return c.confirmed_interview_at || c.stage === "client_interview" ? "not_selected" : "passed_cv";
   if (c.client_feedback === "interview_requested" || c.stage === "client_interview" || c.confirmed_interview_at) return "interviewing";
   if (c.client_feedback === "interested" || c.stage === "client_shortlisted") return "shortlisted";
   return "new";
@@ -59,6 +60,7 @@ export function statusDetail(c: BoardCandidate): string | null {
   if (s === "new") return c.shortlisted_at ? `Shared ${dayWord(c.shortlisted_at)}` : null;
   if (s === "shortlisted") return "You asked to know more";
   if (s === "interviewing") {
+    if (c.client_offer_intent_at) return "Offer requested. StaffAnchor is confirming it with the candidate";
     const confirmed = formatSlot(c.confirmed_interview_at);
     const requested = formatSlot(c.requested_interview_at);
     return confirmed ? `Confirmed ${confirmed}` : requested ? `Requested ${requested}` : "Interview being arranged";

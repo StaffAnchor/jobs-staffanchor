@@ -74,6 +74,11 @@ export async function getMyShortlist(mandateId: string): Promise<ShortlistCandid
 }
 
 export async function submitMyFeedback(linkId: string, feedback: string, interviewAt?: string): Promise<void> {
+  if (feedback === "offer_intent") {
+    const { error } = await supabase.rpc("submit_my_client_offer_intent", { p_link_id: linkId });
+    if (error) throw new Error(error.message);
+    return;
+  }
   const { error } = await supabase.rpc("submit_my_client_feedback", {
     p_link_id: linkId,
     p_feedback: feedback,
