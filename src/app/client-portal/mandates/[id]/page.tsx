@@ -60,13 +60,13 @@ export default function ClientMandateDetailPage() {
       onFeedback={async (linkId, value, at, extra) => {
         if (value === "not_interested" && extra?.reason) await submitMyPass(linkId, extra.reason, extra.note);
         else await submitMyFeedback(linkId, value, at);
-        // A proposed interview time is the one thing a recruiter must act on: email them.
-        if (value === "interview_requested") {
+        // A proposed interview time, or a request to make an offer, is what a recruiter must act on: email them.
+        if (value === "interview_requested" || value === "offer_intent") {
           const {
             data: { session },
           } = await supabase.auth.getSession();
           if (session) {
-            fetch("/api/client/interview-request", {
+            fetch(value === "offer_intent" ? "/api/client/offer-request" : "/api/client/interview-request", {
               method: "POST",
               headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
               body: JSON.stringify({ linkId }),
