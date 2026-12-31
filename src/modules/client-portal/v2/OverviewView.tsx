@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarClock, Plus, UserPlus } from "lucide-react";
 import type { ClientOverview, OverviewMandate } from "./types";
 import { LABEL, formatSlot, lakhLabel } from "./ui";
+import { TeamHelpLink } from "./HelpLinks";
 
 const STATUS: Record<string, string> = { open: "Open", on_hold: "On hold", closed: "Closed", filled: "Filled" };
 
@@ -59,7 +60,7 @@ export default function OverviewView({
           <div>
             <h3 className="text-[16px] font-semibold text-slate-900">{m.role_title}</h3>
             <p className="mt-0.5 text-[12.5px] text-slate-500">
-              {[m.sub_domain, m.city, m.experience_min !== null || m.experience_max !== null ? `${m.experience_min ?? 0}–${m.experience_max ?? "+"} yrs` : null, budget].filter(Boolean).join(" · ")}
+              {[m.sub_domain, m.cities?.length ? m.cities.join(", ") : m.city, m.experience_min !== null || m.experience_max !== null ? `${m.experience_min ?? 0}–${m.experience_max ?? "+"} yrs` : null, budget].filter(Boolean).join(" · ")}
             </p>
           </div>
           <span className="rounded-full bg-[#f4efe6] px-2.5 py-0.5 text-[11px] font-medium text-slate-600">{STATUS[m.status] ?? m.status}</span>
@@ -94,6 +95,7 @@ export default function OverviewView({
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <TeamHelpLink />
           {teamHref && (
             <Link href={teamHref} className="inline-flex items-center gap-1.5 rounded-xl border border-[#e3ddd1] bg-white px-4 py-2.5 text-[13px] font-medium text-slate-700 hover:bg-[#f4efe6]">
               <UserPlus className="h-3.5 w-3.5" /> Invite a colleague

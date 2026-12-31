@@ -6,6 +6,8 @@ export type OverviewMandate = {
   category: string | null;
   sub_domain: string | null;
   city: string | null;
+  /** Every city the role is open in (the overview only used to carry the first). */
+  cities?: string[] | null;
   status: string;
   experience_min: number | null;
   experience_max: number | null;

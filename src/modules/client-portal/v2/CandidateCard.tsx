@@ -9,6 +9,7 @@ import StatusChip from "./StatusChip";
 import ResumePreview from "@/components/common/ResumePreview";
 import { Chip, initials, lakhLabel } from "./ui";
 import FeedbackBar, { ReconsiderBar } from "./FeedbackBar";
+import { AskAboutButton } from "./HelpLinks";
 
 function firstSentence(s: string | null) {
   if (!s) return null;
@@ -17,6 +18,7 @@ function firstSentence(s: string | null) {
 }
 
 export default function CandidateCard({
+  role,
   c,
   onOpen,
   getResumeUrl,
@@ -95,9 +97,12 @@ export default function CandidateCard({
           )}
           {cvError && <span className="text-[11.5px] text-amber-700">Couldn&apos;t open. Ask your recruiter.</span>}
         </div>
-        <button type="button" onClick={onOpen} className="text-[12.5px] font-medium text-[#7a5b34] underline-offset-2 hover:underline">
-          Click here to view more →
-        </button>
+        <div className="flex items-center gap-3">
+          <AskAboutButton name={c.full_name} roleTitle={role.role_title} className="!px-2.5 !py-1 !text-[12px]" />
+          <button type="button" onClick={onOpen} className="text-[12.5px] font-medium text-[#7a5b34] underline-offset-2 hover:underline">
+            Click here to view more →
+          </button>
+        </div>
       </div>
       {cvUrl && c.resume_file_url && <ResumePreview signedUrl={cvUrl} fileName={c.resume_file_url.replace(/^resumes\//, "")} hideTrigger defaultOpen onClose={() => setCvUrl(null)} />}
 

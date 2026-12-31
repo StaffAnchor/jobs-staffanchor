@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Manrope, Space_Grotesk, Fraunces } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import AttributionTracker from "@/components/AttributionTracker";
+import ChatLoader from "@/components/chat-loader";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -63,7 +63,7 @@ export default function RootLayout({
           </div>
           <AttributionTracker />
           {/* The StaffAnchor assistant is the one floating contact button: it greets visitors and sends job seekers and employers to the right WhatsApp chat. The chat itself lives in the CRM project. */}
-          <Script src={`${process.env.NEXT_PUBLIC_CHAT_ORIGIN ?? "https://clients.staffanchor.com"}/sa-chat.js`} data-site="jobs" strategy="afterInteractive" />
+          <ChatLoader />
         </AppProviders>
       </body>
     </html>

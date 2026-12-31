@@ -9,6 +9,7 @@ import StatusChip from "./StatusChip";
 import ResumePreview from "@/components/common/ResumePreview";
 import { Chip, FitRing, initials, lakhLabel, monthLabel } from "./ui";
 import FeedbackBar, { ReconsiderBar } from "./FeedbackBar";
+import { AskAboutButton } from "./HelpLinks";
 
 type Job = { company: string; title: string; period: string };
 type Degree = { degree: string | null; institution: string | null; year: string | null };
@@ -257,6 +258,7 @@ export default function ProfileCard({
           <button type="button" onClick={onOpen} className="text-[12.5px] font-medium text-[#7a5b34] underline-offset-2 hover:underline">
             Full profile &rarr;
           </button>
+          <AskAboutButton name={c.full_name} roleTitle={role.role_title} />
         </div>
         {col !== "closed" && (
           <div className="min-w-[240px] flex-1 sm:flex-none">
